@@ -46,7 +46,7 @@ SQL Analytics
 ## Tech Stack
 - **Python 3.11** - Core programming language for the ETL pipeline
 - **Pandas** - Raw data extraction and data quality validation
-- **PySpark 4.2** - Data cleaning and transformation
+- **PySpark 4.0.1** - Data cleaning and transformation
 - **Apache Parquet** - Columnar storage for processed data
 - **PostgreSQL 18** - Relational database for storing transformed sales data
 - **Psycopg 3** - PostgreSQL adapter for Python
@@ -74,7 +74,7 @@ retail-sales-data-pipeline/
 │   ├── schema.sql               # PostgreSQL table definition
 │   └── analytics.sql            # Analytical SQL queries
 │
-├── tests/                       # Automated tests (future implementation)
+├── tests/                       # Automated local and PostgreSQL tests
 │
 ├── .env.example                 # Example database configuration
 ├── .gitignore
@@ -410,3 +410,24 @@ The current pipeline is designed as a learning and portfolio project. Potential 
 - Add pipeline orchestration and scheduling.
 - Introduce logging and pipeline monitoring.
 - Extend the PostgreSQL model toward a dimensional data warehouse design.
+
+## Reproducible execution and regression tests
+
+From the repository root, with Python 3.11+ and Java 17+:
+
+```bash
+python -m pip install -r requirements.txt
+python run_pipeline.py --skip-load
+python -m pytest -q
+```
+
+The sample regression test checks all five valid orders, unique IDs, and
+118,500,000 VND in total sales. To run the full pipeline, configure `.env`
+using `.env.example`, provision PostgreSQL, then run `python run_pipeline.py`.
+The loader initializes the table if needed. Loading is insert-only idempotent:
+existing order IDs are skipped, not updated.
+
+GitHub Actions also provisions a disposable PostgreSQL database and verifies
+two consecutive loads and all analytical queries. This integration test is
+opt-in locally using `RUN_POSTGRES_TESTS=1` with DB_* variables pointing to a
+fresh test database.
