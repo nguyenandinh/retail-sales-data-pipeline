@@ -4,7 +4,7 @@ SELECT
     SUM(total_amount) AS total_sales
 FROM orders
 GROUP BY region 
-ORDER BY total_sales DESC 
+ORDER BY total_sales DESC;
 
 --Total amount base on category
 SELECT
@@ -12,7 +12,7 @@ SELECT
     SUM(total_amount) AS total_sales
 FROM orders
 GROUP BY category
-ORDER BY total_sales DESC
+ORDER BY total_sales DESC;
 
 --Total sales by date
 SELECT 
@@ -20,7 +20,7 @@ SELECT
     SUM(total_amount) AS total_sales
 FROM orders
 GROUP BY order_date
-ORDER BY total_sales ASC;
+ORDER BY order_date ASC;
 
 --Top 3 
 SELECT 

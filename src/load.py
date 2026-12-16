@@ -25,6 +25,11 @@ def load_data(parquet_path):
         password=os.getenv("DB_PASSWORD")
     )
 
+    # Initialize the table if necessary (idempotent DDL).
+    from pathlib import Path
+    with conn.cursor() as cursor:
+        cursor.execute((Path(__file__).resolve().parents[1] / "sql/schema.sql").read_text())
+
     # 3) Define INSERT query
     insert_query = """
         INSERT INTO orders (
